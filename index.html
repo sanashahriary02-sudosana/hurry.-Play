@@ -23,6 +23,15 @@ canvas{display:block}
 .actions button{width:62px;height:62px;border-radius:50%;font-size:12px;font-weight:bold}
 #sound{position:fixed;top:15px;right:12px;padding:9px;background:#07517dcc;border:1px solid #8ceaff88;color:white;border-radius:10px}
 </style>
+
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#080d18">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="mobile-web-app-capable" content="yes">
+
 </head>
 <body>
 
@@ -465,5 +474,14 @@ function toggleSound(){
  if(soundOn)beep(500,.12);
 }
 </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
+
 </body>
 </html>
